@@ -550,6 +550,13 @@ function renderAbout() { const [t, ps] = ABOUT[aboutLang]; dom.aboutTitle.textCo
 dom.aboutBtn.onclick = () => { renderAbout(); toggle(dom.aboutModal, true); };
 dom.aboutLang.onclick = () => { aboutLang = aboutLang === "uk" ? "en" : "uk"; renderAbout(); };
 dom.aboutClose.onclick = () => toggle(dom.aboutModal, false);
+
+
+      
+function renderAbout() { const [t, ps] = ABOUT[aboutLang]; dom.aboutTitle.textContent = t; dom.aboutLang.textContent = aboutLang === "uk" ? "EN" : "UA"; dom.aboutBody.innerHTML = ps.map(p => `<p>${esc(p)}</p>`).join(""); }
+dom.aboutBtn.onclick = () => { renderAbout(); toggle(dom.aboutModal, true); };
+dom.aboutLang.onclick = () => { aboutLang = aboutLang === "uk" ? "en" : "uk"; renderAbout(); };
+dom.aboutClose.onclick = () => toggle(dom.aboutModal, false);
       
       
 // модалки / авторизація / редактор
