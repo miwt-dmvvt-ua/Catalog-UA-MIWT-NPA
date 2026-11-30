@@ -545,11 +545,13 @@ function onAction(e) {
 dom.actsTbody.onclick = dom.cardsContainer.onclick = onAction;
 
 // про каталог
+
 function renderAbout() { const [t, ps] = ABOUT[aboutLang]; dom.aboutTitle.textContent = t; dom.aboutLang.textContent = aboutLang === "uk" ? "EN" : "UA"; dom.aboutBody.innerHTML = ps.map(p => `<p>${esc(p)}</p>`).join(""); }
-dom.aboutBtn.onclick = () => { renderAbout(); toggle(dom.aboutModal, true); if (M.animate && !reduce) M.animate(dom.aboutModal.firstElementChild, { opacity: [0, 1], transform: ["scale(.96)", "none"] }, { duration: .25 }); };
+dom.aboutBtn.onclick = () => { renderAbout(); toggle(dom.aboutModal, true); };
 dom.aboutLang.onclick = () => { aboutLang = aboutLang === "uk" ? "en" : "uk"; renderAbout(); };
 dom.aboutClose.onclick = () => toggle(dom.aboutModal, false);
-
+      
+      
 // модалки / авторизація / редактор
 MODALS.forEach(id => dom[id].addEventListener("mousedown", e => { if (e.target === dom[id]) toggle(dom[id], false); }));
 addEventListener("keydown", e => {
